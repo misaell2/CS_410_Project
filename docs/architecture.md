@@ -1,0 +1,27 @@
+# Architecture and extension points
+
+The initial implementation keeps a single-process pipeline and exact retrieval over a small corpus. There is no service, database, GPU requirement, or queue.
+
+## Data
+
+geo_fetch.fetch_geo uses NCBI gds ESearch restricted to GSE records, followed by batched ESummary requests. It returns raw dictionaries and never downloads expression data. The limit is 1â€“500, request timeout is 30 seconds, and every attempt waits 0.4 seconds. Transient errors have bounded exponential backoff. Set a real NCBI_EMAIL; optionally set NCBI_API_KEY. Concurrent clients on one IP must share an overall rate budget.
+
+preprocess.normalize maps ESummary taxon, gdstype, n_samples and pubmedids into the internal fields. pdat remains verbatim in raw_metadata and is not assumed to be submission_date. ESummary cannot supply reliable tissue, disease or overall design for every record. Empty values stay empty. Multi-organism completeness and submission-date semantics need source validation.
+
+The schema is deliberately dictionary/JSONL-based for easy inspection. accession identifies a dataset; real ingestion yields GSE accessions, while fixtures use a distinct SYNTHETIC_ namespace. search_text is required at retrieval time. Unknown sample count is currently represented by zero. A later schema version should distinguish unknown from a measured zero if needed.
+
+To expand ingestion, add a Series SOFT/MINiML reader behind the same normalization function, retain provenance/download timestamps, verify multiple organisms, and add fixtures derived from documented real records. Do not infer clinical labels from titles without marking their provenance and uncertainty.
+
+## Retrieval
+
+BM25Search builds an in-memory BM25Okapi index; rebuilding is intentional for the initial corpus size. Tokenization lowercases words and splits punctuation, including hyphens.
+
+SemanticSearch encodes full search_text, normalizes vectors, and uses their dot product for cosine similarity. Document embeddings are stored as NumPy files with no pickle loading. An SHA-256 key captures model, revision, ordered accessions and text. Writes use a temporary file and atomic replacement. Reusing cached document vectors still loads the same model to encode new queries. For reproducible evaluation pin revision; if a local model directory changes in place, clear the cache or change the revision identifier. Model truncation means long metadata may be lost; chunking is future work.
+
+Hybrid fusion uses candidates from both engines and sums reciprocal ranks with smoothing constant 60. Candidate depth and smoothing are explicit in config. Deterministic ties use accession order. BM25 and semantic ties use corpus order.
+
+## Evaluation and interface
+
+Metrics accept rankings and judgments only. The CLI instantiates one ranker per run, reuses it across evaluation queries, computes per-query scores and macro averages, and writes JSON to stdout. Diagnostics go to stderr. An interface can reuse the rankers directly or consume that JSON.
+
+The test encoder is dependency injection for unit tests only; production semantic retrieval always uses SentenceTransformers. Fixtures and synthetic qrels validate software behavior without claiming semantic quality or real relevance.

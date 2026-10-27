@@ -1,0 +1,10 @@
+# Observed Windows Python 3.12 environment; not a cross-platform lockfile.
+numpy==2.5.4
+rank-bm25==0.2.2
+requests==2.34.2
+PyYAML==6.0.3
+pytest==9.1.1
+sentence-transformers==5.7.0
+torch==2.14.1
+transformers==5.21.0
+scikit-learn==1.9.1

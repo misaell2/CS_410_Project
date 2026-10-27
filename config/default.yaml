@@ -1,0 +1,8 @@
+# Paths are relative to the working directory.
+data_path: data/processed/datasets.jsonl
+cache_dir: .cache/embeddings
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+model_revision: null
+batch_size: 32
+rrf_k: 60
+candidate_k: 100
