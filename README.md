@@ -1,6 +1,6 @@
 # Genomic Dataset Finder
 
-A university information-retrieval project for discovering NCBI GEO Series (GSE) metadata with natural-language queries.
+This project is for discovering NCBI GEO Series (GSE) metadata with natural-language queries.
 
 Researchers can miss useful datasets when their queries and dataset descriptions use different biological terminology. This project supplies comparable lexical, semantic, and hybrid baselines. It searches metadata, not expression matrices, and makes no claim of measured retrieval quality yet.
 
@@ -36,7 +36,7 @@ flowchart LR
 
 ## Installation
 
-Python 3.11+ is required; Python 3.12 is a practical starting point. Run commands from the repository root.
+Python 3.11+ is required. Run commands from the repository root.
 
 ```bash
 python -m venv .venv
@@ -174,59 +174,7 @@ For real comparisons: freeze the corpus, pool candidates from all three systems,
 
 These are development queries, not official relevance judgments.
 
-## Directory structure
 
-```text
-genomic-dataset-finder/
-â”œâ”€â”€ README.md
-â”œâ”€â”€ LICENSE
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ .github/workflows/tests.yml
-â”œâ”€â”€ pyproject.toml
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ config/default.yaml
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ fixtures/synthetic.jsonl
-â”‚   â”œâ”€â”€ raw/.gitkeep
-â”‚   â”œâ”€â”€ processed/.gitkeep
-â”‚   â””â”€â”€ relevance/
-â”‚       â”œâ”€â”€ queries.json
-â”‚       â”œâ”€â”€ qrels_template.csv
-â”‚       â””â”€â”€ synthetic_qrels.csv
-â”œâ”€â”€ src/genomic_dataset_finder/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ cli.py
-â”‚   â”œâ”€â”€ data/{__init__,geo_fetch,preprocess}.py
-â”‚   â”œâ”€â”€ retrieval/{__init__,bm25,semantic,hybrid}.py
-â”‚   â””â”€â”€ evaluation/{__init__,metrics}.py
-â”œâ”€â”€ tests/
-â”‚   â”œâ”€â”€ test_preprocess.py
-â”‚   â”œâ”€â”€ test_geo_fetch.py
-â”‚   â”œâ”€â”€ test_bm25.py
-â”‚   â”œâ”€â”€ test_semantic.py
-â”‚   â”œâ”€â”€ test_hybrid.py
-â”‚   â”œâ”€â”€ test_metrics.py
-â”‚   â””â”€â”€ test_cli.py
-â”œâ”€â”€ notebooks/exploration.ipynb
-â””â”€â”€ docs/
-    â”œâ”€â”€ architecture.md
-    â”œâ”€â”€ CONTRIBUTING.md
-    â””â”€â”€ validation.md
-```
-
-Generated data, model downloads, embeddings, virtual environments, and caches are ignored. Tests use a deterministic test encoder so CI does not require model downloads; this tests ranking and cache behavior, not embedding quality.
-
-## Team workflow and next work
-
-See [CONTRIBUTING](docs/CONTRIBUTING.md) for ownership and branch workflow. Priorities:
-
-1. **Chetan:** collect a reproducible 100â€“500 record real GEO subset; verify Series metadata against source records and enrich missing fields.
-2. **Ikram:** define relevance criteria, pool candidates, and annotate a small query set with independent review.
-3. **Misael:** compare all three baselines on the frozen corpus; record model revisions, configurations, latency, and metrics.
-4. **Chetan + Misael:** improve text preparation, handling of long metadata, and a biomedical embedding model using development queries.
-5. **Ikram:** build a small results UI on the existing JSON CLI contract.
-
-Full SOFT/MINiML enrichment, standardized biological labels, large-scale indexing/FAISS, tuning, reranking, a web interface, and measured scientific comparisons remain planned work.
 
 ## License
 
