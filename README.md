@@ -8,7 +8,9 @@ Researchers can miss useful datasets when their queries and dataset descriptions
 
 Implemented: bounded GEO ESearch/ESummary collection, JSONL normalization, BM25, configurable SentenceTransformers cosine search with cached embeddings, Reciprocal Rank Fusion (RRF), graded evaluation, and a JSON command-line interface.
 
-The included ten-record corpus is **entirely synthetic**, uses `SYNTHETIC_*` identifiers, and is only for software smoke tests. These identifiers are not GEO accessions. Synthetic judgments are not scientific relevance annotations.
+The included ten-record fixture is **entirely synthetic**, uses `SYNTHETIC_*` identifiers, and is only for software smoke tests. These identifiers are not GEO accessions. Synthetic judgments are not scientific relevance annotations.
+
+Chetan's data pipeline also collects a real GEO subset: the frozen selection contains **78 unique GSE studies across eight topics**, with Series SOFT enrichment and an audited manifest in `data/manifests/geo_subset.json`. Generated raw/processed files are distributed separately rather than committed, following the contribution policy. See [the data handoff](docs/geo-data.md) for collection, offline rebuilding, metadata definitions, and limitations.
 
 ## Architecture
 
@@ -84,6 +86,21 @@ The `gdf` entry point is equivalent to `python -m genomic_dataset_finder.cli`. R
 
 ## Real GEO metadata
 
+For the complete data/preprocessing workflow, use the topic-bounded collector:
+
+```bash
+python -m genomic_dataset_finder.data.collect --email "your-email@example.edu" --selection data/manifests/geo_subset.json
+python -m genomic_dataset_finder.cli search --data data/processed/geo_subset.jsonl --query "mouse liver ATAC-seq" --method bm25 --top-k 3
+```
+
+This reuses the frozen 78-study selection. To select a new subset using the eight queries, omit `--selection`. The collector writes raw JSONL, processed JSONL, a quality report, and a manifest containing selected accessions, source queries, download timestamps, and SHA-256 digests. Saved raw JSONL can be rebuilt without NCBI access:
+
+```bash
+python -m genomic_dataset_finder.data.collect --rebuild data/raw/geo_subset.jsonl
+```
+
+The original ESummary-only downloader remains available:
+
 Set your contact email before requesting NCBI data:
 
 ```powershell
@@ -100,7 +117,7 @@ python -m genomic_dataset_finder.cli search --data data/processed/geo.jsonl --qu
 
 The downloader caps requests at 500 Series records, uses GSE[ETYP], batches summaries, waits at least 0.4 seconds before every request, retries transient failures, and sets tool/email identification. `NCBI_API_KEY` is optional; it is never written to the repository. Coordinate clients sharing an IP rather than running many downloaders in parallel. Larger NCBI workloads should follow their scheduling guidance.
 
-ESummary is deliberately a starter ingestion path: it may omit overall design and sample-level organism details. Raw fields are preserved, and missing tissue/disease labels stay empty. Summary `pdat` is preserved in raw_metadata; submission_date stays empty unless explicitly provided by the source. Next ingestion work should enrich from Series SOFT/MINiML and track date provenance explicitly.
+ESummary alone may omit overall design and complete organism details. The topic collector enriches summaries with Series-only SOFT metadata, including overall design, all reported sample organisms, and explicit submission dates. Tissue/disease labels remain empty because this workflow does not download sample characteristics or infer clinical labels. Summary `pdat` is retained verbatim in raw_metadata and never substituted for submission_date.
 
 Sources: [NCBI GEO programmatic access](https://www.ncbi.nlm.nih.gov/geo/info/geo_paccess.html), [NCBI usage guidelines](https://eutilities.github.io/site/API_Key/usageandkey/).
 

@@ -10,7 +10,11 @@ preprocess.normalize maps ESummary taxon, gdstype, n_samples and pubmedids into 
 
 The schema is deliberately dictionary/JSONL-based for easy inspection. accession identifies a dataset; real ingestion yields GSE accessions, while fixtures use a distinct SYNTHETIC_ namespace. search_text is required at retrieval time. Unknown sample count is currently represented by zero. A later schema version should distinguish unknown from a measured zero if needed.
 
-To expand ingestion, add a Series SOFT/MINiML reader behind the same normalization function, retain provenance/download timestamps, verify multiple organisms, and add fixtures derived from documented real records. Do not infer clinical labels from titles without marking their provenance and uncertainty.
+The `data.collect` entry point extends this path with configurable topic queries, deduplication, response caching, and Series-only SOFT enrichment. A frozen manifest can supply exact UIDs instead of running new searches. The same sequential NCBI client paces ESummary and SOFT requests. It validates response types, accession identity, summary completeness, and the resulting real-data corpus before writing deliverables. Saved raw JSONL rebuilds the corpus offline.
+
+`normalize` also accepts enriched raw records containing `esummary`, `soft_series`, and `provenance`. Nonempty SOFT fields take precedence: title, summary, overall design, sample organisms, experiment types, PubMed IDs, and explicit submission date. The number of unique Series sample IDs supplies sample_count. Original selected metadata, source URLs, retrieval timestamps, and sampling-topic membership remain under raw_metadata. Search text does not include sampling queries or topic membership. The processed schema remains unchanged; see [field definitions and source precedence](geo-data.md).
+
+Future sample-characteristic ingestion could supply tissue/disease labels with explicit provenance. Do not infer clinical labels from titles without marking their provenance and uncertainty.
 
 ## Retrieval
 

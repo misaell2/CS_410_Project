@@ -1,6 +1,6 @@
 # Validation record
 
-Validated locally on Windows with Python 3.12.14. Exact observed top-level dependency versions are recorded in tested-versions.txt; that file is an environment record, not a universal lockfile.
+The original baseline was validated locally on Windows with Python 3.12.14. Exact observed top-level dependency versions for that baseline are recorded in tested-versions.txt; that file is an environment record, not a universal lockfile. The GEO ingestion validation below uses a separate Python 3.11.1 environment.
 
 ## Completed checks
 
@@ -41,8 +41,18 @@ Unset HF_HUB_OFFLINE before downloading a different model. Runtime model and emb
 
 ## Not yet verified or completed
 
-Live GEO download was not run because no NCBI contact email was supplied. The HTTP workflow is unit-tested with mocks, and the fixture ingestion path is verified end to end. A real collection and source-quality audit remain the first data task.
+The original baseline did not run live GEO downloads. The ingestion work below completes that data collection and source-quality audit.
 
 GitHub publication is pending authentication. The connected GitHub tool could identify the account but offers no repository-creation operation; local credential access was denied and the browser required sign-in. A local Git repository and source archive do not imply remote publication.
 
-Hosted CI has not run. Real relevance judgments, baseline comparisons on real data, biomedical model experiments, full Series metadata enrichment, and a web UI remain future work.
+Hosted CI was not part of the original local validation. Real relevance judgments, baseline comparisons on real data, biomedical model experiments, sample-characteristic enrichment, and a web UI remain separate work.
+
+## GEO ingestion validation — November 2, 2026
+
+Windows, CPython 3.11.1; editable installation with dev dependencies succeeded and `pip check` reported no broken requirements. The full suite passes: **42 tests**. New offline tests cover SOFT parsing, accession mismatches, multiple organisms, explicit date mapping, metadata cleaning, missing fields, case-insensitive duplicate IDs, safe file replacement, credential-free cache/provenance, failed connections, incomplete summaries, overlapping topic selection, frozen selections, and deterministic offline rebuilding.
+
+Live collection used eight queries, ten Series per query, and a fixed 2020–2025 publication-date filter. The 80 topic memberships deduplicated to **78 unique GSE records**. Collection required 8 ESearch requests, 2 batched ESummary requests, and 78 Series-only SOFT requests, paced sequentially. It downloaded metadata only.
+
+All 78 records have titles, summaries, study design, organisms, experiment types, explicit submission dates, and positive Series sample counts. Four studies report multiple organisms. Twenty-nine have no PubMed identifier. Tissue/disease labels are intentionally empty in every record. No validation errors or ESummary/SOFT sample-count disagreements were found. See the manifest for distributions and SHA-256 digests.
+
+Both saved-file digests were verified. Rebuilding from saved raw JSONL produced byte-identical processed JSONL and an identical quality report without network access. The existing BM25 CLI loaded all 78 documents and returned ranked results for `mouse liver ATAC-seq`. This checks compatibility only; it does not establish retrieval effectiveness. No semantic model download, retrieval implementation change, relevance judgments, or interface work was needed for this data task.
