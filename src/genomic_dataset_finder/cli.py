@@ -12,7 +12,7 @@ from .retrieval.semantic import SemanticSearch
 
 DEFAULTS = {"data_path": "data/processed/datasets.jsonl", "cache_dir": ".cache/embeddings",
             "embedding_model": "sentence-transformers/all-MiniLM-L6-v2", "model_revision": None,
-            "batch_size": 32, "rrf_k": 60, "candidate_k": 100}
+            "batch_size": 32, "rrf_k": 60, "candidate_k": 100, "bm25_k1": 1.5, "bm25_b":0.75}
 
 
 def main() -> None:
@@ -56,13 +56,13 @@ def main() -> None:
         def search(query):
             if args.method == "bm25":
                 results = bm25search(
-                    query,lexical_index, top_k=args.top_k)
+                    query,lexical_index, top_k=args.top_k, k1=config["bm25_k1"],b=config["bm25_b"])
                 return attach_metadata(records, results)
             if args.method == "semantic":
                 return semantic.search(query, args.top_k)
             depth = max(args.top_k, int(config["candidate_k"]))
             bm25_results = bm25search(
-                query, lexical_index, top_k=depth)
+                query, lexical_index, top_k=depth, k1=config["bm25_k1"],b=config["bm25_b"])
             lexical_results = attach_metadata(records, bm25_results)
             semantic_results = semantic.search(query, depth)
             return reciprocal_rank_fusion([lexical_results, semantic_results], args.top_k, config["rrf_k"])
