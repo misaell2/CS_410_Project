@@ -274,4 +274,19 @@ def ranked(records: list[dict], scores, top_k: int) -> list[dict]:
 
     return results
 
+# AI-generated metadata integration helper.
+def attach_metadata(records: list[dict], results: list) -> list[dict]:
+    """
+    Attach original dataset metadata to ranked BM25 results.
+    """
+    ranked_results = []
+
+    for rank, (position, score) in enumerate(results, start=1):
+        record = records[position].copy()
+        record["rank"] = rank
+        record["score"] = float(score)
+
+        ranked_results.append(record)
+
+    return ranked_results
 
