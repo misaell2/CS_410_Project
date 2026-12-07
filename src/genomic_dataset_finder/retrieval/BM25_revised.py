@@ -71,8 +71,6 @@ def build_index(documents: list[str]) -> dict:
     #
     # calculate average document length
     # Store all calculated statistics
-    if documents == None or documents == [] or documents == "":
-        raise ValueError("The list of documents cannot be empty or have blank values")
     
     if not isinstance(documents, list):
         raise TypeError("The document used is not a list")
@@ -100,11 +98,11 @@ def build_index(documents: list[str]) -> dict:
     for number in document_lenghts:
         total += number
 
-    average_length_of_document = total / number_of_documents
+    if numberf_of_documents == 0:
+        average_length_of_document = 0.0
+    else:
+        average_length_of_document = total / number_of_documents
 
-    if average_length_of_document == 0:
-        raise ValueError("All your documents are empty")
-    
                         
     final_dictionary = {}
     final_dictionary["number_of_documents"] = number_of_documents
@@ -210,15 +208,20 @@ def search(query: str, index: dict, top_k: int = 10, k1: float = 1.5, b: float =
     term_frequencies = index["term_frequencies"]
     document_frequencies = index["document_frequencies"]
 
+    if number_of_documents == 0:
+        return []
+    if average_document_length == 0:
+        return [ [i, 0.0] for i in range(min(number_of_documents, top_k))]
+    
     list_of_results = []
 
     for i in range(number_of_documents):
         term_frequency_in_doc = term_frequencies[i]
         document_length = document_lengths[i]
-        document_score = 0
+        document_score = 0.0
 
         for token in tokens:
-            frequency = term_frequency_in_doc[token]
+            frequency = term_frequency_in_doc.get(token, 0)
 
             if frequency == 0:
                 continue
@@ -241,5 +244,34 @@ def search(query: str, index: dict, top_k: int = 10, k1: float = 1.5, b: float =
 
     return first_top_k_result
 
+
+# AI-generated integration helper.
+def ranked(records: list[dict], scores, top_k: int) -> list[dict]:
+    """
+    Rank records by descending score and attach ranking metadata.
+    Documents with identical scores retain their original order.
+    """
+    if top_k < 1:
+        raise ValueError("top_k must be positive")
+
+    if len(records) != len(scores):
+        raise ValueError("Each record must have a corresponding score")
+
+    document_positions = list(range(len(records)))
+
+    document_positions.sort(
+        key=lambda i: scores[i], reverse=True
+    )
+
+    results = []
+
+    for rank, i in enumerate(document_positions[:top_k], start=1):
+        record = records[i].copy()
+        record["rank"] = rank
+        record["score"] = float(scores[i])
+
+        results.append(record)
+
+    return results
 
 
