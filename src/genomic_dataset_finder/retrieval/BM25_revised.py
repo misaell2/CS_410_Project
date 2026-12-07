@@ -98,7 +98,7 @@ def build_index(documents: list[str]) -> dict:
     for number in document_lenghts:
         total += number
 
-    if numberf_of_documents == 0:
+    if number_of_documents == 0:
         average_length_of_document = 0.0
     else:
         average_length_of_document = total / number_of_documents
