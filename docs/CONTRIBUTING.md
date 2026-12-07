@@ -4,9 +4,9 @@ Keep main runnable. Use feature branches, focused pull requests, and a teammate 
 
 | Owner | Primary boundary | Can develop independently using |
 |---|---|---|
-| Misael Retrieval / Integration | Architecture, BM25, semantic, hybrid, integration and final coordination | Processed JSONL generated from fixtures |
-| Chetan Data / Metadata | GEO collection, schema, preprocessing, data quality and processed corpora | Raw ESummary mocks and normalization tests |
-| Ikram Evaluation / Interface | Queries, relevance rubric and judgments, metrics, result presentation and eventual UI | Synthetic rankings, qrels and JSON CLI output |
+| Misael Retrieval | Architecture, BM25, semantic, hybrid, integration and final coordination | Processed JSONL generated from fixtures |
+| Chetan Data | GEO collection, schema, preprocessing, data quality and processed corpora | Raw ESummary mocks and normalization tests |
+| Ikram Evaluation | Queries, relevance rubric and judgments, metrics, result presentation and eventual UI | Synthetic rankings, qrels and JSON CLI output |
 
 The processed metadata schema is the data/retrieval contract. Retrieval accepts records with unique accession and search_text and returns copied metadata plus rank and score. Evaluation consumes ordered accession lists and judgment mappings; it does not depend on ranker implementation. UI work should consume JSON results.
 
