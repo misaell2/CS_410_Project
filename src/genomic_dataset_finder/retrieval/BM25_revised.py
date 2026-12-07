@@ -134,7 +134,7 @@ def calculate_idf(term: str, document_frequencies: dict, N: int) -> float:
     IDF_result = math.log(1 + (numerator/denominator))
     return IDF_result
 
-def search(query: str, index: dict, top_k: int = 10, k1: float = 1.5, b: float = 0.75) -> list:
+def bm25search(query: str, index: dict, top_k: int = 10, k1: float = 1.5, b: float = 0.75) -> list:
     """
     input: query(string), index(dictionary), top_k(integer), k1(float), b(float)
     output: top_k_score and document position (list)
