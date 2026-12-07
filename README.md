@@ -10,30 +10,6 @@ Implemented: bounded GEO ESearch/ESummary collection, JSONL normalization, BM25,
 
 The included ten-record corpus is **entirely synthetic**, uses `SYNTHETIC_*` identifiers, and is only for software smoke tests. These identifiers are not GEO accessions. Synthetic judgments are not scientific relevance annotations.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    GEO[GEO ESearch / ESummary] --> RAW[Raw JSONL]
-    FIX[Synthetic fixture] --> N[Normalize metadata]
-    RAW --> N
-    N --> JSON[Processed JSONL contract]
-    JSON --> BM[BM25 in memory]
-    JSON --> EMB[SentenceTransformers]
-    EMB --> CACHE[Cached normalized vectors]
-    QUERY[Natural-language query] --> BM
-    QUERY --> EMB
-    BM --> RRF[Reciprocal Rank Fusion]
-    CACHE --> COS[Cosine ranking]
-    EMB --> COS
-    COS --> RRF
-    BM --> CLI[JSON CLI results]
-    COS --> CLI
-    RRF --> CLI
-    CLI --> EVAL[Precision / Recall / nDCG]
-    JUDG[Relevance judgments] --> EVAL
-```
-
 ## Installation
 
 Python 3.11+ is required. Run commands from the repository root.
