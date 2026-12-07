@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 from .data.preprocess import read_jsonl
 from .evaluation.metrics import load_qrels, ndcg_at_k, precision_at_k, recall_at_k
-from .retrieval.bm25 import BM25Search
+from .retrieval.bm25 import build_index, bm25search, attach_metadata
 from .retrieval.hybrid import reciprocal_rank_fusion
 from .retrieval.semantic import SemanticSearch
 
@@ -42,21 +42,30 @@ def main() -> None:
         if args.top_k < 1:
             raise ValueError("top-k must be positive")
         records = read_jsonl(args.data or config["data_path"])
-        if not records:
+        if not records and args.command != "search":
             raise ValueError("Corpus is empty; load and preprocess metadata first")
         if any(not isinstance(r.get("search_text"), str) for r in records):
             raise ValueError("Corpus requires search_text; run preprocessing first")
-        lexical = BM25Search(records) if args.method != "semantic" else None
+        if args.method != "semantic":
+                    documents = [record["search_text"] for record in records]
+                    lexical_index = build_index(documents)
+        else:
+            lexical_index = None
         semantic = SemanticSearch(records, args.model or config["embedding_model"], config["cache_dir"],
                                   config["model_revision"], config["batch_size"]) if args.method != "bm25" else None
         def search(query):
             if args.method == "bm25":
-                return lexical.search(query, args.top_k)
+                results = bm25search(
+                    query,lexical_index, top_k=args.top_k)
+                return attach_metadata(records, results)
             if args.method == "semantic":
                 return semantic.search(query, args.top_k)
             depth = max(args.top_k, int(config["candidate_k"]))
-            return reciprocal_rank_fusion([lexical.search(query, depth), semantic.search(query, depth)],
-                                          args.top_k, config["rrf_k"])
+            bm25_results = bm25search(
+                query, lexical_index, top_k=depth)
+            lexical_results = attach_metadata(records, bm25_results)
+            semantic_results = semantic.search(query, depth)
+            return reciprocal_rank_fusion([lexical_results, semantic_results], args.top_k, config["rrf_k"])
         if args.command == "index":
             if semantic:
                 semantic.build_index()
