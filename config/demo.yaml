@@ -1,0 +1,10 @@
+# Frozen real-GEO demo. Rebuild the dataset with the command in docs/demo.md.
+data_path: data/processed/geo_subset.jsonl
+cache_dir: .cache/embeddings
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+model_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+batch_size: 32
+rrf_k: 60
+candidate_k: 100
+bm25_k1: 1.5
+bm25_b: 0.75

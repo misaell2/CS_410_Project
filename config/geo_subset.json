@@ -1,0 +1,15 @@
+{
+  "per_topic": 10,
+  "max_records": 80,
+  "date_filter": "2020/01/01:2025/12/31[PDAT]",
+  "topics": [
+    {"name": "breast_cancer", "query": "breast cancer AND Homo sapiens[ORGN]"},
+    {"name": "alzheimers", "query": "Alzheimer AND (single cell OR single nucleus)"},
+    {"name": "melanoma_immunotherapy", "query": "melanoma AND (immunotherapy OR checkpoint)"},
+    {"name": "crispr_cancer", "query": "CRISPR AND cancer AND Homo sapiens[ORGN]"},
+    {"name": "mouse_liver_chromatin", "query": "liver AND ATAC-seq AND Mus musculus[ORGN]"},
+    {"name": "glioblastoma", "query": "glioblastoma AND single cell"},
+    {"name": "covid_blood", "query": "(COVID-19 OR SARS-CoV-2) AND (blood OR PBMC)"},
+    {"name": "spatial_transcriptomics", "query": "spatial transcriptomics"}
+  ]
+}

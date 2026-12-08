@@ -30,4 +30,4 @@ Suggested branches: feature/geo-ingestion, feature/bm25-retrieval, feature/seman
 
 Open a pull request describing the problem, resulting behavior, test evidence, and any schema changes. Keep main stable and merge only after checks pass. The included GitHub Actions workflow runs offline unit tests on Python 3.11â€“3.13; branch protection must be configured separately after publishing.
 
-Never commit API keys, .env, generated corpora, model weights, or local environments. Do not claim retrieval improvements without measured evidence. Mark synthetic records and judgments visibly.
+Never commit API keys, .env, generated working corpora, model weights, or local environments. The small frozen public GEO metadata snapshot under `data/snapshots/` is an intentional exception so a fresh clone can reproduce the real-data demo offline. Changes to that snapshot must update its manifest, digests, quality audit, and documentation. Keep new downloads and processed working files under the ignored `data/raw/` and `data/processed/` directories. Do not claim retrieval improvements without measured evidence. Mark synthetic records and judgments visibly.

@@ -8,7 +8,9 @@ Researchers can miss useful datasets when their queries and dataset descriptions
 
 Implemented: bounded GEO ESearch/ESummary collection, JSONL normalization, BM25, configurable SentenceTransformers cosine search with cached embeddings, Reciprocal Rank Fusion (RRF), graded evaluation, and a JSON command-line interface.
 
-The included ten-record corpus is **entirely synthetic**, uses `SYNTHETIC_*` identifiers, and is only for software smoke tests. These identifiers are not GEO accessions. Synthetic judgments are not scientific relevance annotations.
+The included ten-record fixture is **entirely synthetic**, uses `SYNTHETIC_*` identifiers, and is only for software smoke tests. These identifiers are not GEO accessions. Synthetic judgments are not scientific relevance annotations.
+
+Chetan's data pipeline also collects a real GEO subset: the repository includes a frozen raw metadata snapshot of **78 unique GSE studies across eight topics**, with Series SOFT enrichment and an audited manifest in `data/manifests/geo_subset.json`. Rebuild the searchable corpus offline using the commands below. See [the data handoff](docs/geo-data.md) for collection, field definitions, and limitations, and [the video walkthrough](docs/demo.md) for comparing GEO with BM25, semantic, and hybrid search.
 
 ## Installation
 
@@ -39,7 +41,20 @@ python -m pip install -r requirements.txt
 
 Semantic retrieval downloads a free public model on first use and installs PyTorch. No paid APIs or proprietary services are required. After dependencies and model files are cached, fixture-based searches can run offline. See `docs/validation.md` for what was actually tested in the creation environment.
 
-## Quick start: synthetic smoke corpus
+## Quick start: real GEO demo
+
+After installation, rebuild the included snapshot and search it:
+
+```bash
+python -m genomic_dataset_finder.data.collect --rebuild data/snapshots/geo_subset.raw.jsonl
+python -m genomic_dataset_finder.cli index --config config/demo.yaml --method bm25
+python -m genomic_dataset_finder.cli search --config config/demo.yaml --query "mouse liver ATAC-seq" --method bm25 --top-k 3
+python -m pytest -q
+```
+
+These steps need no NCBI account, email, API key, or network connection once Python dependencies are installed. Semantic/hybrid search also needs the public model downloaded once. See [docs/demo.md](docs/demo.md) for model preparation, all three commands, an optional comparison notebook, and a short video outline. Human relevance judgments for these real studies are still pending; use [Ikram's annotation rubric](docs/annotation_rubric.md).
+
+## Synthetic smoke corpus
 
 ```bash
 python -m genomic_dataset_finder.data.preprocess
@@ -60,6 +75,27 @@ The `gdf` entry point is equivalent to `python -m genomic_dataset_finder.cli`. R
 
 ## Real GEO metadata
 
+To rebuild the delivered real corpus offline:
+
+```bash
+python -m genomic_dataset_finder.data.collect --rebuild data/snapshots/geo_subset.raw.jsonl
+```
+
+To refresh the frozen study selection from NCBI, use the topic-bounded collector:
+
+```bash
+python -m genomic_dataset_finder.data.collect --email "your-email@example.edu" --selection data/manifests/geo_subset.json
+python -m genomic_dataset_finder.cli search --data data/processed/geo_subset.jsonl --query "mouse liver ATAC-seq" --method bm25 --top-k 3
+```
+
+This reuses the frozen 78-study selection. To select a new subset using the eight queries, omit `--selection`. The collector writes raw JSONL, processed JSONL, a quality report, and a manifest containing selected accessions, source queries, download timestamps, and SHA-256 digests. Saved raw JSONL can be rebuilt without NCBI access:
+
+```bash
+python -m genomic_dataset_finder.data.collect --rebuild data/raw/geo_subset.jsonl
+```
+
+The original ESummary-only downloader remains available:
+
 Set your contact email before requesting NCBI data:
 
 ```powershell
@@ -76,7 +112,7 @@ python -m genomic_dataset_finder.cli search --data data/processed/geo.jsonl --qu
 
 The downloader caps requests at 500 Series records, uses GSE[ETYP], batches summaries, waits at least 0.4 seconds before every request, retries transient failures, and sets tool/email identification. `NCBI_API_KEY` is optional; it is never written to the repository. Coordinate clients sharing an IP rather than running many downloaders in parallel. Larger NCBI workloads should follow their scheduling guidance.
 
-ESummary is deliberately a starter ingestion path: it may omit overall design and sample-level organism details. Raw fields are preserved, and missing tissue/disease labels stay empty. Summary `pdat` is preserved in raw_metadata; submission_date stays empty unless explicitly provided by the source. Next ingestion work should enrich from Series SOFT/MINiML and track date provenance explicitly.
+ESummary alone may omit overall design and complete organism details. The topic collector enriches summaries with Series-only SOFT metadata, including overall design, all reported sample organisms, and explicit submission dates. Tissue/disease labels remain empty because this workflow does not download sample characteristics or infer clinical labels. Summary `pdat` is retained verbatim in raw_metadata and never substituted for submission_date.
 
 Sources: [NCBI GEO programmatic access](https://www.ncbi.nlm.nih.gov/geo/info/geo_paccess.html), [NCBI usage guidelines](https://eutilities.github.io/site/API_Key/usageandkey/).
 
@@ -84,7 +120,7 @@ Sources: [NCBI GEO programmatic access](https://www.ncbi.nlm.nih.gov/geo/info/ge
 
 Edit `config/default.yaml`, or use `--config`, `--data`, and `--model` on CLI commands. Paths resolve relative to the current working directory.
 
-- **BM25:** rank-bm25 BM25Okapi with lowercase Unicode word tokenization. No stemming, ontology expansion, or stopword removal yet. The small index is rebuilt in memory per invocation; it is not a serialized index. Zero-score documents may appear to fill top-k, with stable corpus-order ties.
+- **BM25:** Misael's implementation from scratch, with positive IDF `ln(1 + (N - df + 0.5)/(df + 0.5))`, configurable `bm25_k1` (default 1.5) and `bm25_b` (default 0.75). Tokenization lowercases text, splits whitespace and selected punctuation, and preserves hyphenated terms such as RNA-seq/ATAC-seq, plus signs, and comparison symbols. Exclamation marks are currently separators. No stemming, ontology expansion, or stopword removal occurs. The small index is rebuilt in memory per invocation. Zero-score documents may fill top-k; score ties keep corpus order. The external rank-bm25 library is no longer required.
 - **Semantic:** default `sentence-transformers/all-MiniLM-L6-v2`; normalized vectors and their dot product give cosine similarity. Exact NumPy search is appropriate for this small corpus. Cache keys include ordered accession/text pairs, model name, and optional model revision. Changing the corpus or these model settings rebuilds the cache. Pin a model commit in `model_revision` for reproducible experiments; an unpinned upstream model update is not detected automatically.
 - **Hybrid:** RRF sums `1 / (rrf_k + rank)` for each document across both rankings, using one-based ranks and default `rrf_k=60`. Each ranker supplies up to `max(candidate_k, top_k)` candidates (default candidate depth 100). Absent documents contribute zero. Scores are never added directly. Fusion ties use accession order.
 

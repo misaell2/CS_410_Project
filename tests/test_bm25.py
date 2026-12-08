@@ -1,5 +1,6 @@
 import pytest
-from genomic_dataset_finder.retrieval.bm25 import (build_index, bm25search, attach_metadata)
+import math
+from genomic_dataset_finder.retrieval.bm25 import (build_index, bm25search, attach_metadata, tokenize)
 
 
 def test_specific_match_and_unknown_ties():
@@ -51,3 +52,19 @@ def test_invalid_input(query, k):
 
     with pytest.raises(ValueError):
         bm25search(query, index, top_k=k)
+
+
+def test_biological_punctuation_and_hand_calculated_score():
+    assert tokenize("RNA-seq; ATAC-seq, CD4+ BRCA1>BRCA2!") == [
+        "rna-seq", "atac-seq", "cd4+", "brca1>brca2"]
+    index = build_index(["cancer cancer", "liver"])
+    # N=2, df=1, tf=2, length=2, avgdl=1.5; IDF=ln(2).
+    result = bm25search("cancer", index, top_k=2)
+    assert result[0] == [0, pytest.approx(math.log(2) * 5 / 3.875)]
+    assert result[1] == [1, 0.0]
+
+
+@pytest.mark.parametrize("k1", [float("nan"), float("inf"), -1.0])
+def test_invalid_k1_does_not_produce_invalid_ranking(k1):
+    with pytest.raises(ValueError, match="k1"):
+        bm25search("cancer", build_index(["cancer"]), k1=k1)

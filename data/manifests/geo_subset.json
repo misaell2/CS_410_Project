@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "collection_config": {
+    "per_topic": 10,
+    "max_records": 80,
+    "date_filter": "2020/01/01:2025/12/31[PDAT]",
+    "topics": [
+      {
+        "name": "breast_cancer",
+        "query": "breast cancer AND Homo sapiens[ORGN]"
+      },
+      {
+        "name": "alzheimers",
+        "query": "Alzheimer AND (single cell OR single nucleus)"
+      },
+      {
+        "name": "melanoma_immunotherapy",
+        "query": "melanoma AND (immunotherapy OR checkpoint)"
+      },
+      {
+        "name": "crispr_cancer",
+        "query": "CRISPR AND cancer AND Homo sapiens[ORGN]"
+      },
+      {
+        "name": "mouse_liver_chromatin",
+        "query": "liver AND ATAC-seq AND Mus musculus[ORGN]"
+      },
+      {
+        "name": "glioblastoma",
+        "query": "glioblastoma AND single cell"
+      },
+      {
+        "name": "covid_blood",
+        "query": "(COVID-19 OR SARS-CoV-2) AND (blood OR PBMC)"
+      },
+      {
+        "name": "spatial_transcriptomics",
+        "query": "spatial transcriptomics"
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query": "(breast cancer AND Homo sapiens[ORGN]) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((breast cancer AND Homo sapiens[ORGN]) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 3753,
+      "query_translation": "(((\"breast neoplasms\"[MeSH Terms] OR breast cancer[All Fields]) AND \"Homo sapiens\"[Organism]) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200305009",
+        "200305008",
+        "200302453",
+        "200295918",
+        "200294531",
+        "200291296",
+        "200278231",
+        "200265795",
+        "200253290",
+        "200251652"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28breast+cancer+AND+Homo+sapiens%5BORGN%5D%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:32.480681+00:00"
+      },
+      "topic": "breast_cancer"
+    },
+    {
+      "query": "(Alzheimer AND (single cell OR single nucleus)) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((Alzheimer AND (single cell OR single nucleus)) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 419,
+      "query_translation": "(((\"alzheimer disease\"[MeSH Terms] OR Alzheimer[All Fields]) AND (((\"single person\"[MeSH Terms] OR single[All Fields]) AND (\"cells\"[MeSH Terms] OR cell[All Fields])) OR ((\"single person\"[MeSH Terms] OR single[All Fields]) AND (\"cell nucleus\"[MeSH Terms] OR nucleus[All Fields])))) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200289721",
+        "200283905",
+        "200315139",
+        "200279550",
+        "200300690",
+        "200268609",
+        "200307796",
+        "200289039",
+        "200283906",
+        "200310345"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28Alzheimer+AND+%28single+cell+OR+single+nucleus%29%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:32.988432+00:00"
+      },
+      "topic": "alzheimers"
+    },
+    {
+      "query": "(melanoma AND (immunotherapy OR checkpoint)) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((melanoma AND (immunotherapy OR checkpoint)) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 632,
+      "query_translation": "(((\"melanoma\"[MeSH Terms] OR melanoma[All Fields]) AND ((\"immunotherapy\"[MeSH Terms] OR immunotherapy[All Fields]) OR checkpoint[All Fields])) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200301873",
+        "200293951",
+        "200312604",
+        "200314698",
+        "200293373",
+        "200293372",
+        "200278974",
+        "200313081",
+        "200295713",
+        "200278119"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28melanoma+AND+%28immunotherapy+OR+checkpoint%29%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:33.469173+00:00"
+      },
+      "topic": "melanoma_immunotherapy"
+    },
+    {
+      "query": "(CRISPR AND cancer AND Homo sapiens[ORGN]) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((CRISPR AND cancer AND Homo sapiens[ORGN]) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 4411,
+      "query_translation": "((CRISPR[All Fields] AND (\"neoplasms\"[MeSH Terms] OR cancer[All Fields]) AND \"Homo sapiens\"[Organism]) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200268628",
+        "200253290",
+        "200223789",
+        "200212111",
+        "200173328",
+        "200277238",
+        "200314908",
+        "200314496",
+        "200304865",
+        "200272621"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28CRISPR+AND+cancer+AND+Homo+sapiens%5BORGN%5D%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:33.950252+00:00"
+      },
+      "topic": "crispr_cancer"
+    },
+    {
+      "query": "(liver AND ATAC-seq AND Mus musculus[ORGN]) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((liver AND ATAC-seq AND Mus musculus[ORGN]) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 607,
+      "query_translation": "(((\"liver\"[MeSH Terms] OR liver[All Fields]) AND ATAC-seq[All Fields] AND \"Mus musculus\"[Organism]) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200281681",
+        "200285989",
+        "200296528",
+        "200263810",
+        "200275932",
+        "200266938",
+        "200266937",
+        "200266936",
+        "200310396",
+        "200296068"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28liver+AND+ATAC-seq+AND+Mus+musculus%5BORGN%5D%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:34.433519+00:00"
+      },
+      "topic": "mouse_liver_chromatin"
+    },
+    {
+      "query": "(glioblastoma AND single cell) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((glioblastoma AND single cell) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 400,
+      "query_translation": "(((\"glioblastoma\"[MeSH Terms] OR glioblastoma[All Fields]) AND ((\"single person\"[MeSH Terms] OR single[All Fields]) AND (\"cells\"[MeSH Terms] OR cell[All Fields]))) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200314496",
+        "200304030",
+        "200303830",
+        "200303831",
+        "200305400",
+        "200279905",
+        "200281796",
+        "200298689",
+        "200298688",
+        "200290255"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28glioblastoma+AND+single+cell%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:35.791628+00:00"
+      },
+      "topic": "glioblastoma"
+    },
+    {
+      "query": "((COVID-19 OR SARS-CoV-2) AND (blood OR PBMC)) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "(((COVID-19 OR SARS-CoV-2) AND (blood OR PBMC)) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 1030,
+      "query_translation": "(((COVID-19[All Fields] OR (\"Severe acute respiratory syndrome coronavirus 2\"[Organism] OR SARS-CoV-2[All Fields])) AND ((\"blood\"[Subheading] OR \"blood\"[MeSH Terms] OR blood[All Fields]) OR PBMC[All Fields])) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200311619",
+        "200274310",
+        "200315320",
+        "200288602",
+        "200288962",
+        "200313869",
+        "200281292",
+        "200281195",
+        "200234904",
+        "200234903"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28%28COVID-19+OR+SARS-CoV-2%29+AND+%28blood+OR+PBMC%29%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:36.267041+00:00"
+      },
+      "topic": "covid_blood"
+    },
+    {
+      "query": "(spatial transcriptomics) AND (2020/01/01:2025/12/31[PDAT])",
+      "term": "((spatial transcriptomics) AND (2020/01/01:2025/12/31[PDAT])) AND GSE[ETYP]",
+      "requested": 10,
+      "total_matches": 1727,
+      "query_translation": "((\"spatial transcriptomics\"[MeSH Terms] OR spatial transcriptomics[All Fields]) AND (2020/01/01[PDAT] : 2025/12/31[PDAT])) AND GSE[ETYP]",
+      "uids": [
+        "200306575",
+        "200276131",
+        "200275724",
+        "200266136",
+        "200249805",
+        "200234219",
+        "200234218",
+        "200295640",
+        "200295401",
+        "200294729"
+      ],
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmax=10&retmode=json&term=%28%28spatial+transcriptomics%29+AND+%282020%2F01%2F01%3A2025%2F12%2F31%5BPDAT%5D%29%29+AND+GSE%5BETYP%5D",
+        "retrieved_at": "2026-11-02T22:13:36.747187+00:00"
+      },
+      "topic": "spatial_transcriptomics"
+    }
+  ],
+  "selected_uids": [
+    "200305009",
+    "200305008",
+    "200302453",
+    "200295918",
+    "200294531",
+    "200291296",
+    "200278231",
+    "200265795",
+    "200253290",
+    "200251652",
+    "200289721",
+    "200283905",
+    "200315139",
+    "200279550",
+    "200300690",
+    "200268609",
+    "200307796",
+    "200289039",
+    "200283906",
+    "200310345",
+    "200301873",
+    "200293951",
+    "200312604",
+    "200314698",
+    "200293373",
+    "200293372",
+    "200278974",
+    "200313081",
+    "200295713",
+    "200278119",
+    "200268628",
+    "200223789",
+    "200212111",
+    "200173328",
+    "200277238",
+    "200314908",
+    "200314496",
+    "200304865",
+    "200272621",
+    "200281681",
+    "200285989",
+    "200296528",
+    "200263810",
+    "200275932",
+    "200266938",
+    "200266937",
+    "200266936",
+    "200310396",
+    "200296068",
+    "200304030",
+    "200303830",
+    "200303831",
+    "200305400",
+    "200279905",
+    "200281796",
+    "200298689",
+    "200298688",
+    "200290255",
+    "200311619",
+    "200274310",
+    "200315320",
+    "200288602",
+    "200288962",
+    "200313869",
+    "200281292",
+    "200281195",
+    "200234904",
+    "200234903",
+    "200306575",
+    "200276131",
+    "200275724",
+    "200266136",
+    "200249805",
+    "200234219",
+    "200234218",
+    "200295640",
+    "200295401",
+    "200294729"
+  ],
+  "accessions_by_uid": {
+    "200305009": "GSE305009",
+    "200305008": "GSE305008",
+    "200302453": "GSE302453",
+    "200295918": "GSE295918",
+    "200294531": "GSE294531",
+    "200291296": "GSE291296",
+    "200278231": "GSE278231",
+    "200265795": "GSE265795",
+    "200253290": "GSE253290",
+    "200251652": "GSE251652",
+    "200289721": "GSE289721",
+    "200283905": "GSE283905",
+    "200315139": "GSE315139",
+    "200279550": "GSE279550",
+    "200300690": "GSE300690",
+    "200268609": "GSE268609",
+    "200307796": "GSE307796",
+    "200289039": "GSE289039",
+    "200283906": "GSE283906",
+    "200310345": "GSE310345",
+    "200301873": "GSE301873",
+    "200293951": "GSE293951",
+    "200312604": "GSE312604",
+    "200314698": "GSE314698",
+    "200293373": "GSE293373",
+    "200293372": "GSE293372",
+    "200278974": "GSE278974",
+    "200313081": "GSE313081",
+    "200295713": "GSE295713",
+    "200278119": "GSE278119",
+    "200268628": "GSE268628",
+    "200223789": "GSE223789",
+    "200212111": "GSE212111",
+    "200173328": "GSE173328",
+    "200277238": "GSE277238",
+    "200314908": "GSE314908",
+    "200314496": "GSE314496",
+    "200304865": "GSE304865",
+    "200272621": "GSE272621",
+    "200281681": "GSE281681",
+    "200285989": "GSE285989",
+    "200296528": "GSE296528",
+    "200263810": "GSE263810",
+    "200275932": "GSE275932",
+    "200266938": "GSE266938",
+    "200266937": "GSE266937",
+    "200266936": "GSE266936",
+    "200310396": "GSE310396",
+    "200296068": "GSE296068",
+    "200304030": "GSE304030",
+    "200303830": "GSE303830",
+    "200303831": "GSE303831",
+    "200305400": "GSE305400",
+    "200279905": "GSE279905",
+    "200281796": "GSE281796",
+    "200298689": "GSE298689",
+    "200298688": "GSE298688",
+    "200290255": "GSE290255",
+    "200311619": "GSE311619",
+    "200274310": "GSE274310",
+    "200315320": "GSE315320",
+    "200288602": "GSE288602",
+    "200288962": "GSE288962",
+    "200313869": "GSE313869",
+    "200281292": "GSE281292",
+    "200281195": "GSE281195",
+    "200234904": "GSE234904",
+    "200234903": "GSE234903",
+    "200306575": "GSE306575",
+    "200276131": "GSE276131",
+    "200275724": "GSE275724",
+    "200266136": "GSE266136",
+    "200249805": "GSE249805",
+    "200234219": "GSE234219",
+    "200234218": "GSE234218",
+    "200295640": "GSE295640",
+    "200295401": "GSE295401",
+    "200294729": "GSE294729"
+  },
+  "completed_at": "2026-11-02T22:15:08.231307+00:00",
+  "quality": {
+    "record_count": 78,
+    "unique_accessions": 78,
+    "missing_fields": {
+      "title": 0,
+      "summary": 0,
+      "overall_design": 0,
+      "organism": 0,
+      "assay_type": 0,
+      "tissue": 78,
+      "disease": 78,
+      "submission_date": 0,
+      "publication_ids": 29,
+      "sample_count": 0
+    },
+    "organisms": {
+      "Danio rerio": 2,
+      "Homo sapiens": 44,
+      "Mus musculus": 34,
+      "Rattus norvegicus": 1,
+      "synthetic construct": 1
+    },
+    "assay_types": {
+      "Expression profiling by array": 1,
+      "Expression profiling by high throughput sequencing": 50,
+      "Genome binding/occupancy profiling by high throughput sequencing": 17,
+      "Methylation profiling by genome tiling array": 2,
+      "Other": 17
+    },
+    "multi_organism_records": 4,
+    "search_text_characters": {
+      "min": 249,
+      "max": 4753
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "files": {
+    "raw": {
+      "path": "data/snapshots/geo_subset.raw.jsonl",
+      "sha256": "d9b52d273c161792f49f5bd88db4629d6036222e262389411fb5e4b52ddab837"
+    },
+    "processed": {
+      "path": "data/processed/geo_subset.jsonl",
+      "sha256": "992b97afa6ef15aa8e1efc5092f6a1b16347e189341ebd95498a88b06389627d"
+    }
+  }
+}
