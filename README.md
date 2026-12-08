@@ -12,6 +12,9 @@ The included ten-record fixture is **entirely synthetic**, uses `SYNTHETIC_*` id
 
 Chetan's data pipeline also collects a real GEO subset: the repository includes a frozen raw metadata snapshot of **78 unique GSE studies across eight topics**, with Series SOFT enrichment and an audited manifest in `data/manifests/geo_subset.json`. Rebuild the searchable corpus offline using the commands below. See [the data handoff](docs/geo-data.md) for collection, field definitions, and limitations, and [the video walkthrough](docs/demo.md) for comparing GEO with BM25, semantic, and hybrid search.
 
+## Tutorial
+https://mediaspace.illinois.edu/media/t/1_j5mgrv17
+
 ## Installation
 
 Python 3.11+ is required. Run commands from the repository root.
