@@ -12,30 +12,6 @@ The included ten-record fixture is **entirely synthetic**, uses `SYNTHETIC_*` id
 
 Chetan's data pipeline also collects a real GEO subset: the frozen selection contains **78 unique GSE studies across eight topics**, with Series SOFT enrichment and an audited manifest in `data/manifests/geo_subset.json`. Generated raw/processed files are distributed separately rather than committed, following the contribution policy. See [the data handoff](docs/geo-data.md) for collection, offline rebuilding, metadata definitions, and limitations.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    GEO[GEO ESearch / ESummary] --> RAW[Raw JSONL]
-    FIX[Synthetic fixture] --> N[Normalize metadata]
-    RAW --> N
-    N --> JSON[Processed JSONL contract]
-    JSON --> BM[BM25 in memory]
-    JSON --> EMB[SentenceTransformers]
-    EMB --> CACHE[Cached normalized vectors]
-    QUERY[Natural-language query] --> BM
-    QUERY --> EMB
-    BM --> RRF[Reciprocal Rank Fusion]
-    CACHE --> COS[Cosine ranking]
-    EMB --> COS
-    COS --> RRF
-    BM --> CLI[JSON CLI results]
-    COS --> CLI
-    RRF --> CLI
-    CLI --> EVAL[Precision / Recall / nDCG]
-    JUDG[Relevance judgments] --> EVAL
-```
-
 ## Installation
 
 Python 3.11+ is required. Run commands from the repository root.
