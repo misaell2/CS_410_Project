@@ -43,7 +43,7 @@ Unset HF_HUB_OFFLINE before downloading a different model. Runtime model and emb
 
 The original baseline did not run live GEO downloads. The ingestion work below completes that data collection and source-quality audit.
 
-GitHub publication is pending authentication. The connected GitHub tool could identify the account but offers no repository-creation operation; local credential access was denied and the browser required sign-in. A local Git repository and source archive do not imply remote publication.
+The initial baseline report recorded GitHub publication as pending. The repository is now published; current integration validation follows below.
 
 Hosted CI was not part of the original local validation. Real relevance judgments, baseline comparisons on real data, biomedical model experiments, sample-characteristic enrichment, and a web UI remain separate work.
 
@@ -56,3 +56,15 @@ Live collection used eight queries, ten Series per query, and a fixed 2020–202
 All 78 records have titles, summaries, study design, organisms, experiment types, explicit submission dates, and positive Series sample counts. Four studies report multiple organisms. Twenty-nine have no PubMed identifier. Tissue/disease labels are intentionally empty in every record. No validation errors or ESummary/SOFT sample-count disagreements were found. See the manifest for distributions and SHA-256 digests.
 
 Both saved-file digests were verified. Rebuilding from saved raw JSONL produced byte-identical processed JSONL and an identical quality report without network access. The existing BM25 CLI loaded all 78 documents and returned ranked results for `mouse liver ATAC-seq`. This checks compatibility only; it does not establish retrieval effectiveness. No semantic model download, retrieval implementation change, relevance judgments, or interface work was needed for this data task.
+
+## Integrated real-data demo validation — December 7, 2026
+
+Integrated the GEO branch with main's BM25 implementation from scratch, configurable BM25 parameters, and annotation rubric. The external rank-bm25 dependency remains removed. A small versioned raw snapshot makes the 78-study corpus reproducible from a fresh clone; generated processed data and downloaded models remain ignored. JSONL uses LF line endings so the recorded digests remain stable across operating systems.
+
+Validated on Windows with CPython 3.11.1. Installation with `.[dev,semantic,notebook]` succeeded, and `pip check` found no broken requirements. Observed versions are in `demo-tested-versions.txt`. **51 offline tests pass**, including the frozen raw/processed SHA-256 digests, metadata quality audit, a hand-calculated BM25 score, preservation of biological punctuation, rejection of non-finite k1 values, semantic/hybrid CLI integration, model override revision handling, and mismatched-corpus judgment rejection.
+
+Downloaded the demo's pinned MiniLM revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` and generated 78 document embeddings on CPU. With `HF_HUB_OFFLINE=1`, actual BM25, semantic, and hybrid CLI searches all succeeded for both `mouse liver ATAC-seq` and `Find mouse studies measuring chromatin accessibility in liver using ATAC-seq`. All six returned three real GSE records. For the short query, BM25 returned GSE296068/GSE266938/GSE266937, semantic returned GSE306575/GSE296068/GSE281681, and hybrid returned GSE296068/GSE306575/GSE281681. These are observed rankings, not human relevance grades or effectiveness measurements.
+
+Validated the notebook format and executed every cell of `notebooks/exploration.ipynb` using the environment's Python kernel and the cached model with network access disabled. The notebook displays the real-data quality audit, source provenance, and all three rankings. Executed outputs and model caches are kept outside version control. The committed notebook remains clear of outputs.
+
+The video workflow and comparison limitations are documented in `demo.md`. Real human judgments and measured comparisons against GEO remain pending; the software and demo preparation do not establish a retrieval improvement.

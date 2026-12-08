@@ -12,7 +12,7 @@ from .retrieval.semantic import SemanticSearch
 
 DEFAULTS = {"data_path": "data/processed/datasets.jsonl", "cache_dir": ".cache/embeddings",
             "embedding_model": "sentence-transformers/all-MiniLM-L6-v2", "model_revision": None,
-            "batch_size": 32, "rrf_k": 60, "candidate_k": 100, "bm25_k1": 1.5, "bm25_b":0.75}
+            "batch_size": 32, "rrf_k": 60, "candidate_k": 100, "bm25_k1": 1.5, "bm25_b": 0.75}
 
 
 def main() -> None:
@@ -47,22 +47,24 @@ def main() -> None:
         if any(not isinstance(r.get("search_text"), str) for r in records):
             raise ValueError("Corpus requires search_text; run preprocessing first")
         if args.method != "semantic":
-                    documents = [record["search_text"] for record in records]
-                    lexical_index = build_index(documents)
+            documents = [record["search_text"] for record in records]
+            lexical_index = build_index(documents)
         else:
             lexical_index = None
-        semantic = SemanticSearch(records, args.model or config["embedding_model"], config["cache_dir"],
-                                  config["model_revision"], config["batch_size"]) if args.method != "bm25" else None
+        model = args.model or config["embedding_model"]
+        revision = config["model_revision"] if model == config["embedding_model"] else None
+        semantic = SemanticSearch(records, model, config["cache_dir"],
+                                  revision, config["batch_size"]) if args.method != "bm25" else None
         def search(query):
             if args.method == "bm25":
                 results = bm25search(
-                    query,lexical_index, top_k=args.top_k, k1=config["bm25_k1"],b=config["bm25_b"])
+                    query, lexical_index, top_k=args.top_k, k1=config["bm25_k1"], b=config["bm25_b"])
                 return attach_metadata(records, results)
             if args.method == "semantic":
                 return semantic.search(query, args.top_k)
             depth = max(args.top_k, int(config["candidate_k"]))
             bm25_results = bm25search(
-                query, lexical_index, top_k=depth, k1=config["bm25_k1"],b=config["bm25_b"])
+                query, lexical_index, top_k=depth, k1=config["bm25_k1"], b=config["bm25_b"])
             lexical_results = attach_metadata(records, bm25_results)
             semantic_results = semantic.search(query, depth)
             return reciprocal_rank_fusion([lexical_results, semantic_results], args.top_k, config["rrf_k"])
@@ -80,6 +82,10 @@ def main() -> None:
             qrels = load_qrels(args.qrels)
             if not qrels:
                 raise ValueError("No judgments available; evaluation requires nonempty qrels")
+            corpus_ids = {record["accession"] for record in records}
+            absent = {accession for judgments in qrels.values() for accession in judgments} - corpus_ids
+            if absent:
+                raise ValueError(f"Judged accessions absent from corpus: {sorted(absent)}; use matching corpus/qrels")
             missing = set(qrels) - set(queries)
             if missing:
                 raise ValueError(f"Missing query text for judged IDs: {sorted(missing)}")

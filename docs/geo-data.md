@@ -4,10 +4,11 @@ Chetan's deliverable is a real, bounded corpus for searching GEO study metadata.
 
 ## Use the collected dataset
 
-Generated corpora are excluded from Git by repository policy. The accompanying `chetan-geo-data.zip` contains `data/raw/geo_subset.jsonl`, `data/processed/geo_subset.jsonl`, `data/processed/geo_subset.quality.json`, and the collection manifest. Extract it into the repository root. Source code and the small frozen manifest are versioned on `feature/geo-ingestion`.
+The repository includes `data/snapshots/geo_subset.raw.jsonl` as a deliberate small frozen-snapshot exception to the generated-data policy. A fresh clone can rebuild the working processed corpus without NCBI access or a separate ZIP. New downloads, processed working data, and model caches remain ignored.
 
 ```bash
 python -m pip install -e ".[dev]"
+python -m genomic_dataset_finder.data.collect --rebuild data/snapshots/geo_subset.raw.jsonl
 python -m genomic_dataset_finder.cli index --data data/processed/geo_subset.jsonl --method bm25
 python -m genomic_dataset_finder.cli search --data data/processed/geo_subset.jsonl --query "mouse liver ATAC-seq" --method bm25 --top-k 3
 ```
@@ -17,7 +18,7 @@ Retrieval teammates can load this JSONL using the existing `read_jsonl` helper a
 ## Reproduce the preprocessing offline
 
 ```bash
-python -m genomic_dataset_finder.data.collect --rebuild data/raw/geo_subset.jsonl
+python -m genomic_dataset_finder.data.collect --rebuild data/snapshots/geo_subset.raw.jsonl
 ```
 
 This needs no email, API key, model, or NCBI connection. It rewrites only processed JSONL and the quality report; it leaves the collection manifest intact. On the delivered raw file it reproduces the processed file byte for byte. Digests in `data/manifests/geo_subset.json` identify the delivered raw and processed files.

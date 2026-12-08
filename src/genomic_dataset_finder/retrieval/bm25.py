@@ -191,8 +191,8 @@ def bm25search(query: str, index: dict, top_k: int = 10, k1: float = 1.5, b: flo
     if not query.strip():
         raise ValueError("Empty query not allowed")
 
-    if k1 < 0:
-        raise ValueError("k1 cannot be negative")
+    if not math.isfinite(k1) or k1 < 0:
+        raise ValueError("k1 must be finite and nonnegative")
 
     if not 0 <= b <= 1:
         raise ValueError("b must be between 0 and 1")

@@ -433,7 +433,7 @@
   },
   "files": {
     "raw": {
-      "path": "data/raw/geo_subset.jsonl",
+      "path": "data/snapshots/geo_subset.raw.jsonl",
       "sha256": "d9b52d273c161792f49f5bd88db4629d6036222e262389411fb5e4b52ddab837"
     },
     "processed": {

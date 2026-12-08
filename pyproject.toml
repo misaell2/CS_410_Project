@@ -13,6 +13,7 @@ dependencies = ["numpy>=1.26,<3", "requests>=2.32,<3", "PyYAML>=6,<7"]
 [project.optional-dependencies]
 semantic = ["sentence-transformers>=3,<6"]
 dev = ["pytest>=8,<10"]
+notebook = ["jupyterlab>=4,<5", "nbconvert>=7,<8"]
 
 [project.scripts]
 gdf = "genomic_dataset_finder.cli:main"
