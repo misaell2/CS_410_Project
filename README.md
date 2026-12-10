@@ -189,7 +189,8 @@ For real comparisons: freeze the corpus, pool candidates from all three systems,
 
 These are development queries, not official relevance judgments.
 
-
+## AI Usage Disclosure
+Generative AI, specifically OpenAI's ChatGPT, was used extensively throughout the development of this project. A substantial portion of the codebase and documentation was generated with the assistance of ChatGPT. However, not all components were AI-generated. For example, most of the BM25 implementation was written from scratch. All AI-generated code and documentation were reviewed by at least one of the three project contributors. The contributors remain responsible for the final implementation, its functionality, and the accuracy of the information presented in this repository.
 
 ## License
 
